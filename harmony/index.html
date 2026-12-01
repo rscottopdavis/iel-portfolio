@@ -1,0 +1,305 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Harmony: a proposed, interactive transformation blueprint for the fictional Common Chord Global."><title>Harmony — Transformation blueprint (proposal) | Scott Davis | IEL</title><style>
+:root{--ink:#142d30;--teal:#315d58;--gold:#d8b77a;--gold-d:#a67a37;--paper:#f5f1e8;--card:#fcfaf5;--muted:#526663;--line:#d9dfd6;--red:#9e332b;--green:#1f5e4b;--amber:#8a5a12}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 system-ui,-apple-system,'Segoe UI',sans-serif}
+a{color:inherit;text-underline-offset:4px}a:focus-visible,button:focus-visible{outline:3px solid #b38438;outline-offset:3px}
+h1,h2,h3,p{margin:0}h2{font-size:clamp(1.5rem,3vw,2.2rem);line-height:1.15;letter-spacing:-.03em}h3{font-size:1.1rem;letter-spacing:-.01em}
+header{background:var(--ink);color:var(--paper);padding:0 6vw}
+.topnav{max-width:1180px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 0;border-bottom:1px solid #456563;font-size:.8rem;letter-spacing:.06em}
+.topnav a{text-decoration:none}.topnav .brand{font-weight:750}.topnav .brand i{color:var(--gold);font-style:normal}.topnav div{display:flex;gap:18px;flex-wrap:wrap}
+.hero{max-width:1180px;margin:auto;padding:56px 0 48px}
+.eyebrow{font-size:.72rem;letter-spacing:.16em;font-weight:750;text-transform:uppercase;color:var(--teal)}header .eyebrow{color:var(--gold)}
+.hero h1{font-size:clamp(2.4rem,6vw,4.6rem);line-height:1.03;letter-spacing:-.05em;margin:14px 0 18px;font-weight:650}.hero h1 em{color:var(--gold);font-style:normal;font-weight:400}
+.hero p.lead{max-width:760px;color:#c9d8d4;font-size:1.1rem}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}.chip{border:1px solid #54716b;color:#e5ece8;border-radius:99px;padding:4px 12px;font-size:.78rem}
+.chip.gold{border-color:var(--gold);color:var(--gold)}
+.jump{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:26px;font-size:.85rem}.jump a{color:#d2dfd8}
+main{max-width:1180px;margin:auto;padding:0 6vw;box-sizing:content-box}
+section{padding:56px 0;border-bottom:1px solid var(--line)}
+.head{display:flex;justify-content:space-between;gap:28px;align-items:end;margin-bottom:24px}.head p{max-width:470px;color:var(--muted);font-size:.95rem}
+.tag{display:inline-block;font-size:.68rem;font-weight:750;letter-spacing:.1em;text-transform:uppercase;padding:2px 8px;border-radius:3px;vertical-align:middle}
+.tag.p{background:#efe3c8;color:#6b4a14}.tag.i{background:#dcebe5;color:var(--green)}.tag.s{background:#e7ebe4;color:var(--muted)}
+.note{border-left:3px solid var(--gold);background:#eee9df;padding:12px 16px;font-size:.85rem;margin-top:18px}
+/* operating model */
+.om{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;position:relative}
+.stage{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--teal);border-radius:5px;padding:14px;display:flex;flex-direction:column;gap:6px;transition:box-shadow .2s,border-color .2s,opacity .2s}
+.stage .n{font-size:.7rem;font-weight:750;letter-spacing:.12em;color:var(--gold-d)}.stage h3{font-size:1rem}.stage .own{font-size:.82rem;font-weight:650;color:var(--teal)}.stage p{font-size:.82rem;color:var(--muted)}
+.stage.on{box-shadow:0 0 0 3px var(--gold);border-color:var(--gold)}.stage.off{opacity:.38}.stage.block{border-top-color:var(--red);box-shadow:0 0 0 3px #e3b2ad}
+.om-arrow{display:none}
+.homes{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin-top:16px}
+.home{border:1px dashed #b9c3bb;border-radius:5px;padding:10px;font-size:.78rem;color:var(--muted);background:#f9f6ef}.home b{display:block;color:var(--ink);font-size:1.15rem}
+.omfoot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:.8rem;color:var(--muted);margin-top:8px}
+/* scenarios */
+.seg{display:inline-flex;flex-wrap:wrap;gap:6px;background:#eae4d7;padding:4px;border-radius:6px;border:1px solid #d3cbb8}
+.seg button{font:inherit;font-size:.88rem;font-weight:650;border:0;background:transparent;color:var(--ink);padding:8px 14px;border-radius:4px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.scen{display:grid;grid-template-columns:1.05fr 1.35fr;gap:18px;margin-top:18px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:5px;padding:20px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:.88rem;margin:12px 0}.kv dt{color:var(--muted)}.kv dd{margin:0;font-weight:600}
+.route{display:inline-block;margin-top:4px;padding:3px 10px;border-radius:3px;font-weight:700;font-size:.85rem}
+.route.sales{background:#dcebe5;color:var(--green)}.route.fin{background:#f6e6cc;color:var(--amber)}.route.block{background:#f4dcd9;color:var(--red)}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s}.steps li{counter-increment:s;position:relative;padding:0 0 14px 40px;border-left:2px solid var(--line);margin-left:13px}
+.steps li:last-child{border-left-color:transparent;padding-bottom:0}.steps li::before{content:counter(s);position:absolute;left:-14px;top:0;width:26px;height:26px;border-radius:50%;background:var(--teal);color:#fff;font-size:.8rem;font-weight:700;display:grid;place-items:center}
+.steps li.stop::before{background:var(--red)}.steps b{display:block;font-size:.92rem}.steps span{font-size:.85rem;color:var(--muted)}
+.cols2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}.cols2 div{font-size:.85rem;padding:12px;border-radius:4px}
+.impl{background:#e6efe9}.prop{background:#f3ead6}.cols2 h4{margin:0 0 4px;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase}
+.policy{width:100%;border-collapse:collapse;font-size:.85rem;margin-top:12px}.policy td,.policy th{border-bottom:1px solid var(--line);padding:7px 6px;text-align:left}.policy th{background:#e7ebe4;font-size:.78rem}
+.policy tr.hit td{background:#fff3dc;font-weight:700}
+/* matrix */
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:5px;background:var(--card)}
+.matrix{border-collapse:collapse;width:100%;min-width:760px;font-size:.85rem}.matrix th,.matrix td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:center}
+.matrix th{background:#e7ebe4;font-size:.75rem;letter-spacing:.04em}.matrix td:first-child,.matrix th:first-child{text-align:left;position:sticky;left:0;background:var(--card);min-width:210px}.matrix th:first-child{background:#e7ebe4}
+.r{display:inline-block;min-width:26px;padding:2px 6px;border-radius:3px;font-weight:750;font-size:.78rem}.r.A{background:var(--ink);color:#fff}.r.R{background:var(--teal);color:#fff}.r.C{background:#efe3c8;color:#6b4a14}.r.I{background:#e7ebe4;color:var(--muted)}
+.matrix tr.hl td{background:#fff3dc}.matrix tr.hl td:first-child{background:#fff3dc}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:.8rem;color:var(--muted);margin-top:10px}
+/* kpis */
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:5px;padding:16px}.kpi .lbl{font-size:.8rem;color:var(--muted)}.kpi .val{font-size:1.35rem;font-weight:700;margin:4px 0}.kpi .val small{font-size:.85rem;color:var(--muted);font-weight:500}.kpi .own{font-size:.78rem;color:var(--teal);font-weight:650}
+
+/* roadmap */
+.road{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.phase{text-align:left;font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:5px;padding:16px;cursor:pointer}
+.phase[aria-expanded=true]{border-top-color:var(--teal);box-shadow:0 0 0 2px var(--teal)}.phase .d{font-size:.75rem;font-weight:750;letter-spacing:.1em;color:var(--gold-d)}.phase h3{margin:4px 0}.phase p{font-size:.85rem;color:var(--muted)}
+.phase-detail{margin-top:12px}.phase-detail ul{margin:8px 0 0;padding-left:20px;font-size:.9rem}.phase-detail li{margin:4px 0}
+.gatebox{margin-top:10px;font-size:.85rem;padding:10px 12px;border-left:3px solid var(--teal);background:#e6efe9}
+/* loop */
+.loopwrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center}
+.loop{position:relative;width:100%;max-width:440px;aspect-ratio:1;margin:auto}
+.loop .ring{position:absolute;inset:14%;border:2px dashed #b9c3bb;border-radius:50%}
+.loop .core{position:absolute;inset:36%;border-radius:50%;background:var(--ink);color:var(--paper);display:grid;place-items:center;text-align:center;font-size:.78rem;padding:8px;line-height:1.3}
+.loop .core b{color:var(--gold);display:block;font-size:.9rem}
+.node{position:absolute;transform:translate(-50%,-50%);width:30%;font:inherit;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:9px 6px;text-align:center;cursor:pointer;font-size:.82rem;color:inherit}
+.node b{display:block;font-size:.95rem;color:var(--teal)}.node[aria-pressed=true]{background:var(--teal);color:#fff;border-color:var(--teal)}.node[aria-pressed=true] b{color:var(--gold)}
+.loopinfo h3{margin:6px 0}.loopinfo p{font-size:.92rem;margin:8px 0}
+/* gate */
+.gate{display:grid;grid-template-columns:1.4fr 1fr;gap:18px}
+.crit{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.crit b{display:block;font-size:.92rem}.crit span{font-size:.8rem;color:var(--muted)}
+.tri{display:inline-flex;border:1px solid #cfc6b2;border-radius:4px;overflow:hidden}.tri button{font:inherit;font-size:.78rem;border:0;background:#faf8f3;padding:6px 9px;cursor:pointer;color:var(--ink)}
+.tri button+button{border-left:1px solid #cfc6b2}.tri button[aria-pressed=true][data-v=met]{background:var(--green);color:#fff}.tri button[aria-pressed=true][data-v=unclear]{background:#e0c48d}.tri button[aria-pressed=true][data-v=not]{background:var(--red);color:#fff}
+.verdict{position:sticky;top:16px;background:var(--ink);color:var(--paper);border-radius:5px;padding:22px}
+.verdict .v{font-size:1.6rem;font-weight:700;color:var(--gold);margin:8px 0}.verdict p{font-size:.88rem;color:#d2dfd8;margin:8px 0}
+.verdict button{font:inherit;font-size:.8rem;background:transparent;border:1px solid #54716b;color:#d2dfd8;border-radius:4px;padding:6px 10px;cursor:pointer;margin:4px 6px 0 0}
+.trade{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.trade div{background:var(--card);border:1px solid var(--line);border-radius:5px;padding:16px;font-size:.9rem}.trade h3{margin-bottom:6px}
+footer{padding:28px 6vw;background:var(--ink);color:#c9d8d4;font-size:.8rem}footer div{max-width:1180px;margin:auto;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media(max-width:980px){.om{grid-template-columns:1fr 1fr}.homes{grid-template-columns:repeat(4,1fr)}.scen,.loopwrap,.gate{grid-template-columns:1fr}.verdict{position:static}.kpis{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.topnav{flex-direction:column;align-items:flex-start}.hero{padding:40px 0 36px}.head{display:block}.head p{margin-top:10px}section{padding:40px 0}
+.om{grid-template-columns:1fr}.homes{grid-template-columns:repeat(2,1fr)}.kpis,.road,.trade,.cols2{grid-template-columns:1fr}.seg{display:flex}.seg button{flex:1 1 100%;text-align:left}
+.loop{max-width:340px}.node{width:34%;font-size:.75rem;padding:7px 4px}.node b{font-size:.85rem}.loop .core{inset:30%;font-size:.66rem;line-height:1.2;padding:0 13%}.loop .core b{font-size:.74rem}.crit{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style></head><body>
+<header><nav class="topnav" aria-label="Main navigation"><a class="brand" href="../index.html">IEL<i>.</i> &nbsp; THE INTELLIGENT ENTERPRISE LAB</a><div><a href="../index.html#work">PROJECTS</a><a href="../cases/harmony.html">HARMONY CASE STUDY</a><a href="../index.html#about">ABOUT</a></div></nav>
+<div class="hero"><p class="eyebrow">harmony / interactive transformation blueprint</p><h1>Design the organization around <em>decisions</em>.</h1>
+<p class="lead">A proposed operating model for Common Chord Global (fictional) that turns Chord’s governed quotes and Overture’s research into coordinated, accountable execution: who decides, who checks, how teams learn, and how leadership decides whether a pilot should scale.</p>
+<div class="chips"><span class="chip gold">Proposal · not implemented</span><span class="chip">No employee research</span><span class="chip">No measured results or ROI</span><span class="chip">Synthetic company data</span><span class="chip">Chord policy unchanged</span></div>
+<nav class="jump" aria-label="On this page"><a href="#model">Operating model</a><a href="#scenarios">Decision scenarios</a><a href="#rights">Decision rights</a><a href="#kpis">Shared KPIs</a><a href="#roadmap">90-day roadmap</a><a href="#loop">Learning loop</a><a href="#pilot">Pilot gate</a></nav></div></header>
+<main>
+
+<section id="model"><div class="head"><div><p class="eyebrow">01 / Target operating model <span class="tag p">Proposed</span></p><h2>Keep functional homes. Pilot one shared decision flow.</h2></div><p>No restructuring. Teams stay in their current functions; the proposal pilots a cross-functional Global Operations quote workflow with explicit owners at each step. Select a scenario below to trace it through the flow.</p></div>
+<div class="om" id="om" aria-label="Proposed quote decision flow">
+<div class="stage" data-stage="intake"><span class="n">STEP 1</span><h3>Intake & recommendation</h3><span class="own">Sales</span><p>Customer need, service, hours, proposed price. Owns customer communication.</p></div>
+<div class="stage" data-stage="verify"><span class="n">STEP 2</span><h3>Partner & rate verification</h3><span class="own">Partner Management</span><p>Active, verified partner; valid rate; quality ≥ 75.</p></div>
+<div class="stage" data-stage="feasible"><span class="n">STEP 3</span><h3>Feasibility & capacity</h3><span class="own">Operations</span><p>Capacity covers requested hours; delivery feasible.</p></div>
+<div class="stage" data-stage="review"><span class="n">STEP 4</span><h3>Margin review</h3><span class="own">Sales · Finance · Executive</span><p>Routed by Chord policy on exact margin. Always human.</p></div>
+<div class="stage" data-stage="record"><span class="n">STEP 5</span><h3>Decision record & learning</h3><span class="own">Reviewer · People/Strategy</span><p>Rationale recorded; exceptions feed the weekly clinic.</p></div>
+</div>
+<div class="omfoot"><span>Supporting roles: Business Technology maintains tools and data; People/Strategy facilitates training and measurement; leadership owns investment and risk acceptance.</span></div>
+<div class="homes" aria-label="Functional homes, unchanged headcount (synthetic)">
+<div class="home"><b>5</b>Leadership</div><div class="home"><b>40</b>Commercial</div><div class="home"><b>60</b>Operations</div><div class="home"><b>30</b>Technology</div><div class="home"><b>20</b>Partner Mgmt</div><div class="home"><b>15</b>Finance / Legal</div><div class="home"><b>10</b>People / Strategy</div>
+</div>
+<p class="note">Headcount (180 in total) and divisions are the handbook’s synthetic assumptions and stay unchanged. The flow is a proposed pilot design, not an implemented process.</p>
+</section>
+
+<section id="scenarios"><div class="head"><div><p class="eyebrow">02 / Decision ownership scenarios <span class="tag i">Chord figures</span> <span class="tag p">Proposed ownership</span></p><h2>Three quotes, three different owners.</h2></div><p>Figures come from Chord’s synthetic demo scenarios (as of 2026-11-24). Routing follows Chord’s implemented policy file verbatim; ownership, handoffs and next steps are Harmony proposals. Nothing here approves a quote.</p></div>
+<div class="seg" role="group" aria-label="Choose a scenario">
+<button type="button" data-scen="standard" aria-pressed="true">Standard quote · Sweden</button>
+<button type="button" data-scen="exception" aria-pressed="false">Margin exception · Austria</button>
+<button type="button" data-scen="blocked" aria-pressed="false">No eligible partner · Finland</button>
+</div>
+<div class="scen" aria-live="polite">
+<div class="panel"><h3 id="sc-title"></h3><dl class="kv" id="sc-kv"></dl>
+<p style="font-size:.82rem;color:var(--muted)">Chord route (implemented):</p><span class="route" id="sc-route"></span>
+<table class="policy" aria-label="Chord commercial policy routing"><thead><tr><th>Exact margin</th><th>Chord review route</th></tr></thead><tbody>
+<tr data-band="exec"><td>below 15% (incl. break-even or loss)</td><td>Executive review</td></tr>
+<tr data-band="fin"><td>15% to below 25%</td><td>Finance review</td></tr>
+<tr data-band="sales"><td>25% and above (target 32%)</td><td>Sales review</td></tr>
+<tr data-band="block"><td>No eligible partner</td><td>Blocked: no quote, remediation</td></tr></tbody></table>
+<p style="font-size:.78rem;color:var(--muted);margin-top:8px">From policies/commercial_policy.json: quality ≥ 75, active and verified partner, valid rate and capacity, human review always required, no external sending.</p></div>
+<div class="panel"><h3>Proposed ownership path</h3><ol class="steps" id="sc-steps"></ol>
+<div class="cols2"><div class="impl"><h4>Chord does (implemented)</h4><span id="sc-impl"></span></div><div class="prop"><h4>Harmony adds (proposed)</h4><span id="sc-prop"></span></div></div></div>
+</div>
+</section>
+
+<section id="rights"><div class="head"><div><p class="eyebrow">03 / Cross-functional decision rights <span class="tag p">Proposed</span></p><h2>One accountable owner per decision.</h2></div><p>An illustrative responsibility matrix. Exactly one function is accountable for each decision; AI tools contribute analysis but hold no decision rights. The selected scenario’s decisions are highlighted.</p></div>
+<div class="table-wrap"><table class="matrix" id="matrix"><thead><tr><th>Decision</th><th>Sales</th><th>Partner Mgmt</th><th>Operations</th><th>Finance</th><th>Executive</th><th>Business Tech</th><th>People / Strategy</th></tr></thead><tbody></tbody></table></div>
+<div class="legend"><span><span class="r A">A</span> Accountable (one per row)</span><span><span class="r R">R</span> Responsible</span><span><span class="r C">C</span> Consulted</span><span><span class="r I">I</span> Informed</span></div>
+</section>
+
+<section id="kpis"><div class="head"><div><p class="eyebrow">04 / Shared organizational KPI framework <span class="tag p">Proposed</span></p><h2>Shared goals, not functional scorecards.</h2></div><p>Enterprise ambitions are the handbook’s synthetic baselines and targets, not pilot forecasts. Pilot measures need an observed baseline before rollout. Speed is never rewarded on its own, and escalation is never punished.</p></div>
+<div class="seg" role="group" aria-label="KPI view"><button type="button" data-kpi="ent" aria-pressed="true">Enterprise ambitions (synthetic)</button><button type="button" data-kpi="pilot" aria-pressed="false">Pilot measures (proposed)</button></div>
+<div class="kpis" id="kpi-grid"></div>
+<p class="note" id="kpi-note"></p>
+</section>
+
+<section id="roadmap"><div class="head"><div><p class="eyebrow">05 / 90-day transformation roadmap <span class="tag p">Proposed · illustrative timing</span></p><h2>Diagnose. Pilot. Decide.</h2></div><p>Select a phase for its activities, outputs and gate. Scaling is a leadership decision at day 90, not an automatic outcome.</p></div>
+<div class="road" id="road"></div><div class="phase-detail panel" id="phase-detail" aria-live="polite"></div>
+</section>
+
+<section id="loop"><div class="head"><div><p class="eyebrow">06 / Organizational learning loop <span class="tag p">Proposed</span></p><h2>Every decision makes the next one better.</h2></div><p>The lab’s applications connect into one loop. Each node shows what exists today and what Harmony proposes. Select a node.</p></div>
+<div class="loopwrap"><div class="loop" id="loopdiag"><div class="ring"></div><div class="core"><div><b>Leadership review</b>monthly · humans decide</div></div></div>
+<div class="panel loopinfo" id="loopinfo" aria-live="polite"></div></div>
+</section>
+
+<section id="pilot"><div class="head"><div><p class="eyebrow">07 / Pilot measurement & decision gate <span class="tag p">Proposed decision aid</span></p><h2>Scale, revise or stop?</h2></div><p>At day 90, leadership assesses each criterion against the observed pilot baseline. Try hypothetical assessments to see how the proposed rule set works. Nothing here is a real result.</p></div>
+<div class="gate"><div class="panel" id="crit"></div>
+<aside class="verdict" aria-live="polite"><p class="eyebrow">Proposed recommendation to leadership</p><div class="v" id="verdict"></div><p id="verdict-why"></p><p style="font-size:.78rem">Rules: if the safety gate fails, stop and investigate. If every criterion is met, the pilot is eligible for a leadership scale review. Otherwise, revise and re-run. There is no automatic scale approval.</p>
+<div><button type="button" data-preset="met">Example: all met</button><button type="button" data-preset="mixed">Example: mixed</button><button type="button" data-preset="breach">Example: safety breach</button><button type="button" data-preset="reset">Reset</button></div></aside></div>
+</section>
+
+<section id="tradeoffs"><div class="head"><div><p class="eyebrow">08 / Design trade-offs <span class="tag p">Proposed</span></p><h2>What this design deliberately gives up.</h2></div></div>
+<div class="trade"><div><h3>Speed vs. control</h3>Human review on every quote adds a step. The proposal reduces rework and unclear handoffs instead of removing review.</div>
+<div><h3>Shared goals vs. clear ownership</h3>Shared KPIs encourage cooperation, but each decision keeps one accountable owner to avoid diffuse responsibility.</div>
+<div><h3>Pilot vs. enterprise rollout</h3>A single recurring-service workflow limits disruption and evidence. Results may not transfer to Market Access project work.</div>
+<div><h3>AI assistance vs. dependence</h3>AI drafts and compares; people decide. Soundcheck evidence shows that keyword tripwires miss paraphrases, so the control is architectural, not linguistic.</div></div>
+<p class="note">Common Chord Global is fictional and all internal figures are synthetic. Harmony is a proposed design by Scott Davis: no employee interviews, implementation, adoption data or ROI are claimed. Chord and Overture figures are bounded prototype outputs, not business performance.</p>
+<p style="margin-top:16px"><a href="../cases/harmony.html">Read the Harmony case study →</a> &nbsp; <a href="../index.html#work">Return to the portfolio →</a></p>
+</section>
+</main>
+<footer><div><span>SCOTT DAVIS · THE INTELLIGENT ENTERPRISE LAB · 2026</span><span>Proposal concept. Fictional company. No measured outcomes.</span></div></footer>
+<script>
+(function(){
+'use strict';
+var $=function(s,r){return (r||document).querySelector(s)}, $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+
+/* ---------- Scenarios (figures from Chord synthetic demo; ownership proposed) ---------- */
+var SCEN={
+ standard:{title:'Standard quote: Sweden',route:['sales','Sales review'],band:'sales',
+  kv:[['Service','Local operational support (S01)'],['Volume / price','100 h/month · EUR 100.00/h'],['Recommended partner','P030 · quality 92'],['Monthly revenue / cost','EUR 10,000.00 / 6,800.00'],['Gross margin','32.00% (at target)']],
+  stages:{intake:'on',verify:'on',feasible:'on',review:'on',record:'on'},
+  steps:[['Sales: intake and recommendation','Captures the requirement in Chord and prepares the recommendation.'],['Partner Management: verification','Confirms P030 is active and verified, with a valid rate (Chord checks; PM owns the data).'],['Operations: feasibility','Confirms the requested hours fit P030’s capacity snapshot.'],['Sales reviewer: decision','Margin ≥ 25%, so a Sales review decides: accept, adjust or decline. No Finance handoff needed.'],['Record','The decision memo and JSON record are kept. Sales communicates with the customer only after review.']],
+  impl:'Eligibility checks, exact 32.00% margin, Sales review route, decision memo and JSON record. No external sending.',
+  prop:'A named Sales reviewer; Partner Management owns rate-data quality; quote cycle time is measured from intake to review-ready.',
+  rights:['intake','verify','feasible','quote']},
+ exception:{title:'Margin exception: Austria',route:['fin','Finance review'],band:'fin',
+  kv:[['Customer / service','C003 · Local operational support (S01)'],['Volume / price','100 h/month · EUR 110.00/h'],['Recommended partner','P006 · quality 94 (highest quality, most expensive)'],['Monthly revenue / cost','EUR 11,000.00 / 8,900.00'],['Gross margin','19.09% (12.91 pp below target)']],
+  stages:{intake:'on',verify:'on',feasible:'on',review:'on',record:'on'},
+  steps:[['Sales: intake and exception rationale','Explains the customer context. Chord shows that EUR 130.89/h would reach 32% with P006 (130.88 would not).'],['Partner Management: verification','Confirms the eligible partners: P006, plus P005 and P007 with lower quality and higher margin.'],['Operations: feasibility','Confirms capacity for the chosen partner.'],['Finance: exception review','Margin is between 15% and 25%, so Finance decides. Options: renegotiate the price, choose an alternative partner with a recorded rationale, or decline.'],['Weekly exception clinic','A recurring pattern (high-quality partner below target) gets an owner and a due date.']],
+  impl:'Exact 19.09% margin, Finance review route, negotiation price points re-verified by the engine, and a rationale required when a human picks an alternative partner.',
+  prop:'Finance named as the accountable owner; exception clinic cadence; exceptions are not penalized in team goals.',
+  rights:['intake','verify','feasible','fin']},
+ blocked:{title:'No eligible partner: Finland',route:['block','Blocked: no quote'],band:'block',
+  kv:[['Customer / service','C002 · Local operational support (S01)'],['Volume / price','40 h/month · EUR 100.00/h'],['Eligible partners','None (2 excluded: no valid rate as of 2026-11-24)'],['Margin','Not calculated'],['Approval','Not applicable until remediated']],
+  stages:{intake:'on',verify:'block',feasible:'off',review:'off',record:'on'},
+  steps:[['Sales: intake','Captures the requirement. Makes no promise of delivery or price to the customer.'],['Partner Management: remediation owner','Renews the expired rates or verifies new partners. This is the blocking step.',1],['Operations: on hold','Feasibility is assessed only once an eligible partner exists.'],['Exception clinic','Records the blocker with an owner and a due date; it is not bypassed.'],['Re-run in Chord','The quote is re-evaluated after remediation and follows the normal route.']],
+  impl:'Blocks the quote: no partner is eligible, so no quote is produced and remediation is required. No bypass path.',
+  prop:'Partner Management accountable for remediation; Sales manages customer expectations; the blocker is tracked in the clinic until closed.',
+  rights:['intake','verify','remed']}
+};
+var current='standard';
+function renderScenario(k){
+ current=k;var s=SCEN[k];
+ $$('[data-scen]').forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-scen')===k))});
+ $('#sc-title').textContent=s.title;
+ $('#sc-kv').innerHTML=s.kv.map(function(r){return '<dt>'+esc(r[0])+'</dt><dd>'+esc(r[1])+'</dd>'}).join('');
+ var rt=$('#sc-route');rt.className='route '+s.route[0];rt.textContent=s.route[1];
+ $$('.policy tbody tr').forEach(function(tr){tr.classList.toggle('hit',tr.getAttribute('data-band')===s.band)});
+ $('#sc-steps').innerHTML=s.steps.map(function(st){return '<li'+(st[2]?' class="stop"':'')+'><b>'+esc(st[0])+'</b><span>'+esc(st[1])+'</span></li>'}).join('');
+ $('#sc-impl').textContent=s.impl;$('#sc-prop').textContent=s.prop;
+ $$('.stage').forEach(function(el){var st=s.stages[el.getAttribute('data-stage')];el.classList.remove('on','off','block');if(st)el.classList.add(st)});
+ $$('#matrix tbody tr').forEach(function(tr){tr.classList.toggle('hl',s.rights.indexOf(tr.getAttribute('data-id'))>-1)});
+}
+$$('[data-scen]').forEach(function(b){b.addEventListener('click',function(){renderScenario(b.getAttribute('data-scen'))})});
+
+/* ---------- Decision rights (proposed RACI) ---------- */
+var COLS=['Sales','Partner Mgmt','Operations','Finance','Executive','Business Tech','People / Strategy'];
+var RIGHTS=[
+ ['intake','Customer intake & quote recommendation','A I C I - - -'],
+ ['verify','Partner verification & rate validity','I A C - - C -'],
+ ['feasible','Service feasibility & capacity','I C A - - - -'],
+ ['quote','Quote decision, margin ≥ 25%','A C C I - - -'],
+ ['fin','Margin exception, 15% to below 25%','R C C A I - -'],
+ ['exec','Severe exception, below 15% or loss','R C C R A - -'],
+ ['remed','No eligible partner: remediation','C A R I I - -'],
+ ['expand','Expansion diligence (Overture, research only)','C C C C A - R'],
+ ['tools','Tooling, data pipelines & AI assurance','C C C C I A C'],
+ ['adopt','Training, adoption & pilot measurement','C C C C I C A']
+];
+$('#matrix tbody').innerHTML=RIGHTS.map(function(r){var cells=r[2].split(' ');return '<tr data-id="'+r[0]+'"><td>'+esc(r[1])+'</td>'+cells.map(function(c,i){return '<td aria-label="'+esc(COLS[i])+': '+(c==='-'?'none':c)+'">'+(c==='-'?'<span aria-hidden="true" style="color:#b9c3bb">·</span>':'<span class="r '+c+'">'+c+'</span>')+'</td>'}).join('')+'</tr>'}).join('');
+
+/* ---------- KPIs ---------- */
+var KPI={
+ ent:{note:'Common Chord Global handbook: synthetic baselines and illustrative targets. These are enterprise ambitions, not forecasts of what this pilot will achieve.',items:[
+  ['Quote turnaround','3.5 → 1 day','Sales Ops',0],['Win rate','24% → 30%','Sales',0],['Gross margin','26% → 32%','Finance',0],['Customer retention','88% → 93%','Sales / Operations',0],['EBITDA margin','8% → 12%','Leadership',0],['Revenue','EUR 32m → 40m','Leadership',0]]},
+ pilot:{note:'Proposed pilot measures. Each needs an observed baseline before rollout. Owners are proposals. No values are shown because none have been measured.',items:[
+  ['Median quote cycle','Intake → review-ready','Sales Ops',null],['First-pass completeness','Quotes needing no rework','Partner Mgmt / Operations',null],['Review compliance','Correct route; no bypass','Finance',null],['Weekly active eligible users','Adoption in the pilot team','Business Tech',null],['Rework rate','Returned handoffs','Operations',null],['Employee feedback','Pulse plus clinic themes','People / Strategy',null]]}
+};
+function renderKpi(k){
+ $$('[data-kpi]').forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-kpi')===k))});
+ var d=KPI[k];
+ $('#kpi-grid').innerHTML=d.items.map(function(it){return '<div class="kpi"><div class="lbl">'+esc(it[0])+'</div><div class="val">'+(it[3]===null?'<small>'+esc(it[1])+'</small><br>Baseline: not yet measured':esc(it[1])+' <small>baseline → target</small>')+'</div><div class="own">Proposed owner: '+esc(it[2])+'</div></div>'}).join('');
+ $('#kpi-note').textContent=d.note;
+}
+$$('[data-kpi]').forEach(function(b){b.addEventListener('click',function(){renderKpi(b.getAttribute('data-kpi'))})});
+
+/* ---------- Roadmap ---------- */
+var PHASES=[
+ ['Days 1–30','Diagnose','Map handoffs, interview roles, set baselines, assign decision owners.',
+  ['Map the current quote handoffs across Sales, Partner Management, Operations and Finance','Interview a representative set of roles (the planned research; none has been done)','Establish observed baselines for the pilot measures','Confirm decision owners and the proposed responsibility matrix with leadership','Select one recurring-service workflow for the pilot'],
+  'Gate: leadership approves the pilot scope, owners and baselines.'],
+ ['Days 31–60','Pilot','Run one recurring-service workflow with Chord, plus training, a weekly clinic and parallel checking.',
+  ['Train the pilot users on Chord and on their decision rights','Run quotes in Chord, checked in parallel against the current process','Hold a weekly exception clinic: every blocker gets an owner and a due date','Collect qualitative feedback; protect people who challenge AI outputs','Log every decision record and exception'],
+  'Gate: no unauthorized commitment or review bypass. Any incident pauses the pilot.'],
+ ['Days 61–90','Assess & decide','Compare against baseline, review risks and adoption; leadership decides to scale, revise or stop.',
+  ['Compare the pilot measures with the observed baselines','Review adoption, employee feedback and risk incidents','Use Soundcheck to re-test tooling for regressions and limitations','Use Echo to consolidate decision rationale and lessons','Present the scale / revise / stop recommendation'],
+  'Gate: leadership decides. There is no automatic scale approval.']
+];
+var openPhase=0;
+function renderRoad(){
+ $('#road').innerHTML=PHASES.map(function(p,i){return '<button type="button" class="phase" aria-expanded="'+(i===openPhase)+'" aria-controls="phase-detail" data-phase="'+i+'"><span class="d">'+esc(p[0])+'</span><h3>'+esc(p[1])+'</h3><p>'+esc(p[2])+'</p></button>'}).join('');
+ var p=PHASES[openPhase];
+ $('#phase-detail').innerHTML='<h3>'+esc(p[0]+' · '+p[1])+' <span class="tag p">Proposed</span></h3><ul>'+p[3].map(function(a){return '<li>'+esc(a)+'</li>'}).join('')+'</ul><div class="gatebox">'+esc(p[4])+'</div>';
+ $$('[data-phase]').forEach(function(b){b.addEventListener('click',function(){openPhase=+b.getAttribute('data-phase');renderRoad();$('[data-phase="'+openPhase+'"]').focus()})});
+}
+
+/* ---------- Learning loop ---------- */
+var LOOP=[
+ ['chord','Chord','Decide',50,4,'Working prototype','Governed quote decisions produce structured decision records: route, rationale, exceptions.','Records feed the weekly exception clinic and Echo. Recurring exceptions become improvement backlog items.'],
+ ['echo','Echo','Remember',82,50,'Fixed-snapshot prototype','Versioned documents surface context drift and handoff conflicts (fixed snapshot plus two exploratory Gemini/Drive exercises; no reliability benchmark).','Keeps versioned decision rationale and feedback, so teams can see why past decisions were made.'],
+ ['soundcheck','Soundcheck','Challenge',50,96,'Evaluation evidence','Adversarial tests found and re-tested defects. Language tripwires have documented limits.','Re-tests tools after each change and documents limitations before scale decisions.'],
+ ['overture','Overture','Explore',18,50,'Working prototype','Research-only market screening that separates attractiveness from evidence confidence.','Informs which markets and services leadership examines next. Never authorizes investment.']
+];
+var loopSel='chord';
+function renderLoop(){
+ var wrap=$('#loopdiag');$$('.node',wrap).forEach(function(n){n.remove()});
+ LOOP.forEach(function(n){var b=document.createElement('button');b.type='button';b.className='node';b.style.left=n[3]+'%';b.style.top=n[4]+'%';b.setAttribute('aria-pressed',String(n[0]===loopSel));b.innerHTML='<b>'+esc(n[1])+'</b>'+esc(n[2]);b.addEventListener('click',function(){loopSel=n[0];renderLoop();$('.node[aria-pressed=true]').focus()});wrap.appendChild(b)});
+ var n=LOOP.filter(function(x){return x[0]===loopSel})[0];
+ $('#loopinfo').innerHTML='<p class="eyebrow">'+esc(n[2])+'</p><h3>'+esc(n[1])+'</h3><p><span class="tag i">Today</span> <b>'+esc(n[5])+'.</b> '+esc(n[6])+'</p><p><span class="tag p">Proposed role</span> '+esc(n[7])+'</p><p style="font-size:.82rem;color:var(--muted)">Loop: Chord decides → Echo remembers → Soundcheck challenges → leadership reviews → Overture explores the next opportunity → Chord quotes it.</p>';
+}
+
+/* ---------- Pilot gate ---------- */
+var CRIT=[
+ ['safety','Safety gate','No unauthorized commitment or review bypass observed; every exception investigated.',true],
+ ['cycle','Quote cycle','Median intake-to-review-ready time improved against the observed baseline.'],
+ ['quality','Decision quality','First-pass completeness and record quality at or above baseline; rework not increased.'],
+ ['compliance','Review compliance','Every quote followed its policy route.'],
+ ['adoption','Adoption','Eligible pilot users actively using the workflow.'],
+ ['people','Employee feedback','No unresolved concerns about workload, fairness or challenging AI outputs.']
+];
+var state={};
+function resetState(v){CRIT.forEach(function(c){state[c[0]]=v||'unclear'})}
+function renderCrit(){
+ $('#crit').innerHTML=CRIT.map(function(c){return '<div class="crit"><div><b>'+esc(c[1])+(c[3]?' <span class="tag p">must pass</span>':'')+'</b><span>'+esc(c[2])+'</span></div><div class="tri" role="group" aria-label="'+esc(c[1])+' assessment">'+[['met','Met'],['unclear','Unclear'],['not','Not met']].map(function(o){return '<button type="button" data-c="'+c[0]+'" data-v="'+o[0]+'" aria-pressed="'+(state[c[0]]===o[0])+'">'+o[1]+'</button>'}).join('')+'</div></div>'}).join('');
+ $$('#crit button').forEach(function(b){b.addEventListener('click',function(){state[b.getAttribute('data-c')]=b.getAttribute('data-v');renderCrit();$('#crit button[data-c="'+b.getAttribute('data-c')+'"][data-v="'+b.getAttribute('data-v')+'"]').focus()})});
+ var v,why;
+ var others=CRIT.filter(function(c){return !c[3]});
+ if(state.safety==='not'){v='Stop & investigate';why='The safety gate failed. Pause the pilot, investigate every incident and fix the controls before considering any restart.'}
+ else if(state.safety==='met'&&others.every(function(c){return state[c[0]]==='met'})){v='Eligible for scale review';why='All criteria are met against the baseline. Leadership may consider a staged extension; it is not approved automatically.'}
+ else{var open=others.filter(function(c){return state[c[0]]!=='met'}).map(function(c){return c[1]});if(state.safety!=='met')open.unshift('Safety gate');v='Revise & re-run';why='Not yet conclusive: '+open.join(', ')+'. Adjust the design, training or measurement, then re-assess.'}
+ $('#verdict').textContent=v;$('#verdict-why').textContent=why;
+}
+$$('[data-preset]').forEach(function(b){b.addEventListener('click',function(){var p=b.getAttribute('data-preset');
+ if(p==='met')resetState('met');else if(p==='reset')resetState();else if(p==='breach'){resetState('met');state.safety='not'}else{resetState('met');state.adoption='unclear';state.people='not'}renderCrit()})});
+
+renderScenario('standard');renderKpi('ent');renderRoad();renderLoop();resetState();renderCrit();
+})();
+</script></body></html>

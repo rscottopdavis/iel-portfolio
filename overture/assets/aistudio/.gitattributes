@@ -1,0 +1,3 @@
+# The raw Gemini research export is verified byte-for-byte (SHA-256 4c87f012...);
+# never convert its line endings on checkout (Windows core.autocrlf would otherwise add CR).
+overture_gemini_research_raw_4c87f012.json -text
