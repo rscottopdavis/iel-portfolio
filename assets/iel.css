@@ -1,0 +1,63 @@
+/* IEL unified design tokens and shared components (design specification v1.0, section 2).
+   One stylesheet for the public showcase. Streamlit apps mirror these values in .streamlit/config.toml.
+   No external fonts. Colours: see docs/design/DESIGN_TOKENS.md (contrast checked). */
+:root{
+  --ink:#142d30; --teal:#315d58; --gold:#d8b77a; --gold-text:#8a5f1f; --ivory:#f5f1e8; --paper:#fcfaf5;
+  --muted:#526663; --line:#d9dfd6; --on-dark:#d2dfd8; --on-dark-muted:#b9c7c3; --dark-line:#456563;
+  --success:#236546; --warning:#8a500c; --danger:#a12e35; --info:#315c82;
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:32px; --s7:48px;
+  --radius:6px; --maxw:1180px;
+  --font:system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ivory);color:var(--ink);font:16px/1.55 var(--font)}
+h1,h2,h3,p{margin:0}
+a{color:inherit}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #b38438;outline-offset:4px;border-radius:2px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--paper);color:var(--ink);padding:10px 14px;border-radius:var(--radius);z-index:10}
+.skip:focus{left:8px}
+
+/* Header: compact identity and navigation on a dark band */
+.site-header{background:var(--ink);color:var(--ivory);padding:0 6vw}
+.site-nav{max-width:var(--maxw);margin:auto;display:flex;justify-content:space-between;align-items:center;gap:var(--s5);padding:var(--s4) 0;border-bottom:1px solid var(--dark-line);flex-wrap:wrap}
+.wordmark{font-weight:750;text-decoration:none;letter-spacing:.02em;display:inline-flex;gap:.6em;min-height:44px;align-items:center}
+.wordmark i{color:var(--gold);font-style:normal}
+.wordmark small{font-weight:500;font-size:.78rem;color:var(--on-dark-muted);letter-spacing:.04em}
+.site-nav ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:var(--s1) var(--s5)}
+.site-nav ul a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-size:.9rem;color:var(--on-dark)}
+.site-nav ul a:hover{color:var(--ivory);text-decoration:underline;text-underline-offset:6px}
+
+/* Product wordmarks: lower-case name with a gold full stop */
+.pmark{font-weight:700;letter-spacing:-.03em;color:var(--teal)}
+.pmark span{color:#a67a37}
+
+/* Status chip: always a text label; the colour only reinforces it */
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:.78rem;font-weight:650;line-height:1.2;padding:4px 9px;border-radius:999px;border:1px solid currentColor;background:var(--paper)}
+.chip::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.chip.live{color:var(--success)}
+.chip.local{color:var(--info)}
+.chip.sim{color:var(--warning)}
+.chip.proposed{color:var(--muted)}
+.chip.proposed::before{background:transparent;border:1.5px solid currentColor;width:5px;height:5px}
+.chip.eval{color:var(--teal)}
+
+/* Buttons and links */
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 20px;border-radius:var(--radius);font-weight:700;font-size:.95rem;text-decoration:none}
+.btn-primary{background:var(--gold);color:var(--ink)}
+.btn-primary:hover{background:#e3c792}
+.btn-ghost{color:var(--ivory);border:1px solid #6f8b86}
+.btn-ghost:hover{border-color:var(--ivory)}
+.text-link{font-weight:700;color:var(--teal);text-underline-offset:4px;display:inline-flex;align-items:center;min-height:44px}
+
+/* Panels and notices */
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius)}
+.notice{padding:14px 18px;border-left:3px solid var(--gold);background:#eee9df;font-size:.9rem;border-radius:0 var(--radius) var(--radius) 0}
+.eyebrow{font-size:.78rem;letter-spacing:.14em;font-weight:750;text-transform:uppercase;color:var(--teal)}
+.site-header .eyebrow,.dark .eyebrow{color:var(--gold)}
+.num{font-variant-numeric:tabular-nums}
+
+.site-footer{padding:var(--s6) 6vw;background:var(--ink);color:var(--on-dark);font-size:.85rem}
+.site-footer div{max-width:var(--maxw);margin:auto;display:flex;justify-content:space-between;gap:var(--s4);flex-wrap:wrap}
+.launch[hidden]{display:none}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
