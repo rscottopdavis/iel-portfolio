@@ -6,4 +6,4 @@ for (const [id, href] of Object.entries(launchLinks)) {
 }
 // When the Chord demo is published, the hero's primary action opens it; otherwise it stays on the case study.
 const heroPrimary = document.getElementById('hero-primary');
-if (launchLinks.chord && heroPrimary) { heroPrimary.href = launchLinks.chord; heroPrimary.textContent = 'Explore the commercial demo ↗'; }
+if (launchLinks.chord && heroPrimary) { heroPrimary.href = launchLinks.chord; heroPrimary.textContent = 'Try Chord, the commercial demo ↗'; }
