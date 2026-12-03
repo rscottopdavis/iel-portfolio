@@ -144,3 +144,8 @@ body.ed{background:var(--paper);color:var(--ink);font:16px/1.7 var(--sans);-webk
 .ed .next{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
 @media(max-width:1023px){.ed .case-grid{grid-template-columns:1fr;gap:28px}.ed .body-grid{grid-template-columns:1fr;gap:6px}}
 @media(max-width:640px){.ed .walk,.ed .part .facts{grid-template-columns:1fr}.ed .ev{grid-template-columns:1fr;gap:2px}.ed .ev dd{margin-bottom:10px}.ed .links li{grid-template-columns:1fr;gap:2px}.ed .ed-mark small{display:none}.ed .part th,.ed .part td{padding:8px}}
+
+/* Sprint 4 (brief C): visitor-facing name first, existing brand second */
+.fname{font-family:var(--sans);font-size:1.15rem;font-weight:700;line-height:1.25;margin:0;color:var(--ink)}
+.fname small{display:block;margin-top:2px;font-size:.78rem;font-weight:500;letter-spacing:.04em;color:var(--teal)}
+.ed-nav a.ed-overview{white-space:nowrap}
