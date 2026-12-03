@@ -1,0 +1,146 @@
+/* IEL editorial layer (Sprint 3 candidate). Mirrors the approved Sprint 2 personal site (scottdavis.de):
+   same palette, Playfair Display headings, Plus Jakarta Sans body, square buttons with gold accents, gold-underlined
+   links, light sticky header. Loaded after assets/iel.css (tokens and product chips stay shared).
+   Fonts are bundled locally (SIL OFL 1.1, licences in assets/fonts/); no remote requests. Editorial pages only:
+   working product screens keep their denser task-oriented layouts. */
+@font-face{font-family:'Playfair Display Variable';font-style:normal;font-display:swap;font-weight:400 900;
+  src:url(fonts/playfair-display-latin-wght-normal.woff2) format('woff2-variations')}
+@font-face{font-family:'Playfair Display Variable';font-style:italic;font-display:swap;font-weight:400 900;
+  src:url(fonts/playfair-display-latin-wght-italic.woff2) format('woff2-variations')}
+@font-face{font-family:'Plus Jakarta Sans Variable';font-style:normal;font-display:swap;font-weight:200 800;
+  src:url(fonts/plus-jakarta-sans-latin-wght-normal.woff2) format('woff2-variations')}
+
+:root{
+  /* Sprint 2 mapping: ink #142D30 · teal #315D58 · ivory #F5F1E8 · gold #D8B77A · paper #FCFAF5 */
+  --serif:'Playfair Display Variable',Georgia,Cambria,'Times New Roman',serif;
+  --sans:'Plus Jakarta Sans Variable',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --ink-80:rgba(20,45,48,.8); --ink-70:rgba(20,45,48,.72); --ink-15:rgba(20,45,48,.15); --ink-12:rgba(20,45,48,.12);
+  --on-ink:rgba(245,241,232,.85); --on-ink-muted:rgba(245,241,232,.72); --on-ink-line:rgba(245,241,232,.15);
+  --wrap:72rem;
+}
+body.ed{background:var(--paper);color:var(--ink);font:16px/1.7 var(--sans);-webkit-font-smoothing:antialiased}
+.ed h1,.ed h2,.ed h3,.ed .serif{font-family:var(--serif);font-weight:500;text-wrap:balance;letter-spacing:normal}
+.ed .wrap{max-width:var(--wrap);margin:0 auto;padding:0 24px}
+@media(min-width:1024px){.ed .wrap{padding:0 32px}}
+.ed a:focus-visible,.ed button:focus-visible,.ed summary:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:0}
+.ed .on-ink a:focus-visible,.ed .on-ink summary:focus-visible{outline-color:var(--gold)}
+
+/* Header: light, sticky, as on scottdavis.de; IEL wordmark kept */
+.ed .ed-header{position:sticky;top:0;z-index:20;background:rgba(252,250,245,.95);backdrop-filter:blur(4px);border-bottom:1px solid var(--ink-12)}
+.ed .ed-header .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:68px;flex-wrap:wrap}
+.ed .ed-mark{display:inline-flex;align-items:baseline;gap:.55em;text-decoration:none;color:var(--ink);min-height:44px;align-items:center}
+.ed .ed-mark b{font-family:var(--serif);font-weight:600;font-size:1.3rem}
+.ed .ed-mark b i{color:var(--gold);font-style:normal}
+.ed .ed-mark small{font-size:.8rem;color:var(--teal);font-weight:500}
+.ed .ed-nav{display:flex;align-items:center;gap:4px 26px;flex-wrap:wrap;list-style:none;margin:0;padding:0}
+.ed .ed-nav a{position:relative;display:inline-flex;align-items:center;min-height:44px;font-size:.875rem;font-weight:500;color:var(--ink-80);text-decoration:none}
+.ed .ed-nav a::after{content:"";position:absolute;left:0;bottom:8px;height:2px;width:0;background:var(--gold);transition:width .2s}
+.ed .ed-nav a:hover{color:var(--ink)}.ed .ed-nav a:hover::after,.ed .ed-nav a[aria-current]::after{width:100%}
+.ed .ed-nav a.ed-home{background:var(--ink);color:var(--paper);padding:0 16px;font-size:.78rem;letter-spacing:.02em;min-height:40px}
+.ed .ed-nav a.ed-home::after{display:none}.ed .ed-nav a.ed-home:hover{background:var(--teal)}
+
+/* Type helpers */
+.ed .label{font-size:.75rem;font-weight:500;letter-spacing:.14em;color:var(--teal);margin:0}
+.ed .on-ink .label{color:var(--gold)}
+.ed .lead{font-size:1.06rem;line-height:1.75;color:var(--ink-80);max-width:42rem}
+.ed .muted{color:var(--ink-70)}
+.ed .small{font-size:.875rem}
+.ed .tiny{font-size:.78rem}
+:where(.ed) p{margin:0} /* zero specificity: page classes such as .byline set their own spacing */
+.ed .ul{color:inherit;text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:4px}
+.ed .ul:hover{color:var(--teal)}
+.ed .on-ink .ul:hover{color:var(--gold)}
+
+/* Buttons: square, as on scottdavis.de */
+.ed .b{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:12px 22px;font-size:.9rem;font-weight:600;text-decoration:none;border:1px solid transparent;border-radius:0;transition:background .15s,border-color .15s}
+.ed .b-ink{background:var(--ink);color:var(--paper)}.ed .b-ink:hover{background:var(--teal)}
+.ed .b-ink .arr{color:var(--gold)}
+.ed .b-line{border-color:rgba(20,45,48,.25);color:var(--ink)}.ed .b-line:hover{border-color:var(--ink);background:var(--ivory)}
+.ed .b-gold{background:var(--gold);color:var(--ink)}.ed .b-gold:hover{background:var(--ivory)}
+.ed .b-line-ink{border-color:rgba(216,183,122,.6);color:var(--ivory)}.ed .b-line-ink:hover{border-color:var(--gold);color:var(--gold)}
+.ed .b-sm{min-height:40px;padding:8px 14px;font-size:.82rem}
+.ed .launch[hidden]{display:none}
+
+/* Sections */
+.ed .sec{padding:72px 0;border-top:1px solid var(--ink-12)}
+.ed .sec.ivory{background:var(--ivory)}
+.ed .sec.on-ink{background:var(--ink);color:var(--ivory);border-top:0}
+.ed .sec-head{display:grid;gap:14px;margin-bottom:36px;max-width:46rem}
+.ed .sec-head h2{font-size:clamp(1.85rem,3.4vw,2.6rem);line-height:1.15}
+.ed .on-ink h2,.ed .on-ink h3{color:#fcfaf5}
+.ed .on-ink p{color:var(--on-ink)}
+.ed .card{background:var(--paper);border:1px solid var(--ink-15);padding:24px;transition:border-color .15s}
+.ed .card:hover{border-color:rgba(20,45,48,.45)}
+.ed .rule{border-left:2px solid var(--gold);padding-left:16px}
+.ed .note{border-left:2px solid var(--gold);padding:2px 0 2px 14px;font-size:.875rem;color:var(--ink-70);max-width:52rem}
+.ed .on-ink .note{color:var(--on-ink-muted)}
+.ed .chip{border-radius:0;font-size:.72rem;padding:3px 8px}
+
+/* Footer: as on scottdavis.de */
+.ed .ed-footer{background:var(--ink);color:var(--ivory);padding:40px 0;font-size:.8rem}
+.ed .ed-footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:18px 32px}
+.ed .ed-footer p{color:var(--on-ink-muted)}
+.ed .ed-footer a{color:var(--on-ink);text-decoration:underline;text-decoration-color:rgba(216,183,122,.6);text-underline-offset:4px}
+.ed .ed-footer a:hover{color:var(--gold)}
+.ed .ed-footer .serif{font-size:1.1rem;color:#fcfaf5}
+.ed .skip{border-radius:0}
+/* Small screens: the wrapped header scrolls away instead of pinning a quarter of the screen */
+@media(max-width:760px){.ed .sec{padding:52px 0}.ed .ed-header{position:static}.ed .ed-header .wrap{padding-top:8px;padding-bottom:10px;gap:4px 24px}
+  .ed .ed-nav{gap:0 16px}.ed .ed-nav a{font-size:.84rem}.ed .ed-nav a.ed-home{min-height:44px;margin-top:4px}}
+
+/* Case-study template (shared by every cases/*.html page): business question and one action first, a short
+   "at a glance" panel, then the original sections numbered in full. Evidence text is never shortened. */
+.ed .case-top{padding:40px 0 48px;border-bottom:1px solid var(--ink-12)}
+.ed .crumb{font-size:.82rem;color:var(--teal);display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;margin:0}
+.ed .crumb a{display:inline-flex;min-height:44px;align-items:center}
+.ed .case-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:48px;align-items:start;margin-top:12px}
+.ed .case-top .pmark{font-family:var(--sans);font-size:1.6rem;margin:0}
+.ed .case-top h1{font-size:clamp(2.2rem,4.6vw,3.2rem);line-height:1.1;margin:10px 0 0}
+.ed .question{margin-top:18px;font-family:var(--serif);font-style:italic;font-size:1.25rem;line-height:1.45;color:var(--ink-80)}
+.ed .case-top .lead{margin-top:14px}
+.ed .case-top .cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.ed .case-top .hosting{margin-top:12px;font-size:.84rem;color:var(--ink-70)}
+.ed .at-a-glance{background:var(--ivory);border:1px solid var(--ink-15);padding:24px}
+.ed .at-a-glance dl{margin:12px 0 0;display:grid;gap:12px}
+.ed .at-a-glance dt{font-size:.72rem;letter-spacing:.12em;color:var(--teal);font-weight:600}
+.ed .at-a-glance dd{margin:2px 0 0;font-size:.92rem}
+.ed .at-a-glance .chips{display:flex;flex-wrap:wrap;gap:6px}
+.ed .toc{display:flex;flex-wrap:wrap;gap:0 20px;margin-top:28px;font-size:.84rem}
+.ed .toc a{display:inline-flex;min-height:44px;align-items:center;color:var(--ink-80);text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:4px}
+.ed .body-grid{display:grid;grid-template-columns:200px 1fr;gap:40px}
+.ed .part{padding:40px 0;border-top:1px solid var(--ink-12);scroll-margin-top:80px}
+.ed .part:first-child{border-top:0}
+.ed .part>.body-grid>p.label{padding-top:8px}
+.ed .part h2{font-size:clamp(1.5rem,2.6vw,1.9rem);line-height:1.2;margin:0}
+.ed .part .txt{max-width:46rem;min-width:0}
+.ed .part .txt p{margin-top:14px;color:var(--ink-80)}
+.ed .part .txt b{font-weight:600;color:var(--ink)}
+.ed .part .txt dfn{font-style:normal;font-weight:600;color:var(--ink)}
+.ed .part .txt a:not(.b){color:inherit;text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:4px}
+.ed .part .txt ul{margin:14px 0 0;padding-left:1.2em;color:var(--ink-80)}
+.ed .part .txt li+li{margin-top:6px}
+.ed .table-wrap{overflow-x:auto;margin-top:18px}
+.ed .part table{border-collapse:collapse;width:100%;font-size:.88rem}
+.ed .part th,.ed .part td{text-align:left;vertical-align:top;border-bottom:1px solid var(--ink-12);padding:10px 12px}
+.ed .part th{background:var(--ivory);font-weight:600;color:var(--ink)}
+.ed .part td{color:var(--ink-80)}
+.ed .walk{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.ed .walk li{background:var(--paper);border:1px solid var(--ink-15);padding:16px;margin:0}
+.ed .walk b{display:block;font-weight:600}
+.ed .walk span{display:block;margin-top:6px;font-size:.84rem;color:var(--ink-70)}
+.ed .mode{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.ed .part .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:18px}
+.ed .part .facts div{border-left:2px solid var(--gold);padding-left:14px}
+.ed .part .facts b{display:block;font-family:var(--serif);font-weight:500;font-size:1.6rem;font-variant-numeric:tabular-nums}
+.ed .part .facts span{font-size:.84rem;color:var(--ink-70)}
+.ed .ev{margin-top:18px;display:grid;grid-template-columns:150px 1fr;gap:10px 18px;font-size:.92rem}
+.ed .ev dt{font-weight:600}.ed .ev dd{margin:0;color:var(--ink-80)}
+.ed details.more{margin-top:18px;border-top:1px solid var(--ink-12);padding-top:6px}
+.ed details.more summary{cursor:pointer;min-height:44px;display:list-item;padding-top:10px;font-weight:600;color:var(--teal)}
+.ed details.more summary::marker{color:#a67a37}
+.ed .links{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:10px}
+.ed .links li{display:grid;grid-template-columns:120px 1fr;gap:12px;font-size:.92rem;padding-bottom:10px;border-bottom:1px solid var(--ink-12);margin:0}
+.ed .links li b{font-weight:600;color:var(--teal);font-size:.8rem;letter-spacing:.06em}
+.ed .next{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
+@media(max-width:1023px){.ed .case-grid{grid-template-columns:1fr;gap:28px}.ed .body-grid{grid-template-columns:1fr;gap:6px}}
+@media(max-width:640px){.ed .walk,.ed .part .facts{grid-template-columns:1fr}.ed .ev{grid-template-columns:1fr;gap:2px}.ed .ev dd{margin-bottom:10px}.ed .links li{grid-template-columns:1fr;gap:2px}.ed .ed-mark small{display:none}.ed .part th,.ed .part td{padding:8px}}
